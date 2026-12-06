@@ -12,7 +12,7 @@ Read this file first. It is the whole story, so no session has to be told "remem
 - **The picker reads `me/george-dossier.md`, `me/writings.md`, `me/assets.md`, and `me/resume-master.md` before any pick or letter.** (2026-10-26)
 - **Read `me/george-dossier.md` before picking jobs or writing a cover letter.** Who George is, what he built, YES and NO job lanes, how to write. The thinker reads it once per batch; the script never needs it.
 - **Read `the-map.md` for what an agent is, in our words:** brain / hands / handbook, the three ways to do a task (Fable, sent model, dumb script), think-once-run-once, the leash, the sandbox. Settled 2026-10-17 with the Travolta test receipts.
-- **The browser pipe is the laptop's real Chrome.** One command: `bash scripts/laptop_chrome.sh "<url>"`. It starts Chrome if needed, opens the tunnel, opens the page, and puts the window on George's laptop screen. 7 to 15 seconds. The laptop Chrome is signed into LinkedIn.
+- **The browser pipe is the laptop's real Chrome.** One command: `bash scripts/laptop_chrome.sh "<url>"`. It starts Chrome if needed, opens the tunnel, opens the page, and puts the window on George's laptop screen. If a tab for that site is already open it reuses it (or a blank tab); it opens a new tab only when there is none (`scripts/open_tab.cjs`, 2026-12-05). For any other tab-opening, use `CDP_PORT=19222 node scripts/open_tab.cjs <url>`, never `/json/new`. 7 to 15 seconds. The laptop Chrome is signed into LinkedIn.
 - **Do not start any other Chrome on any other port.** The old ones were turned off on purpose. See "One pipeline" below.
 - **The phone has two lanes, left alone.** George's own Chrome (port 9336) when he wants to watch on the phone. Chrome Beta on the hidden screen (port 9335) for Play Console and Google Ads.
 - **Tasks that already work are in `recipes/`,** one card each. Read the card before doing the task. When George says "recipe it," write or update a card.
@@ -342,6 +342,7 @@ the-map.md                      what an agent is, in plain words, + the Travolta
 scripts/travolta_dumb.sh        the 6-second dumb script from the Travolta test (one fixed search, first hit)
 scripts/chrome.sh               wake phone Chrome + forward DevTools port + list tabs
 scripts/laptop_chrome.sh        start the laptop's headed Chrome (scheduled task) + tunnel + show window + list tabs
+scripts/open_tab.cjs            open a URL without piling up tabs: reuse the open tab for that site, else a blank tab, else one new tab (2026-12-05)
 scripts/cdpx.cjs                the 10/14 Google Ads driver: reads and clicks INSIDE Google's payment box (iframes), real mouse clicks, key-by-key typing
 scripts/findclick.sh            find an element by its text, scroll it into view, real-click it (uses cdpx.cjs)
 scripts/fill.sh                 fill a field by its label, key by key, and read the value back (uses cdpx.cjs)
